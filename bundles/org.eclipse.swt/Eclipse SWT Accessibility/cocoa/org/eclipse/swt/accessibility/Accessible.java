@@ -1615,6 +1615,10 @@ public class Accessible {
 		// Parameter is an NSRange wrapped in an NSValue.
 		NSValue parameterObject = new NSValue(parameter.id);
 		NSRange range = parameterObject.rangeValue();
+		if (Boolean.getBoolean("org.eclipse.swt.internal.cocoa.accessibility.clampTextRange")) { //$NON-NLS-1$
+			// The requested range may refer to text that has since changed.
+			range.length = Math.min(range.length, attribString.length());
+		}
 
 		AccessibleTextAttributeEvent event = new AccessibleTextAttributeEvent(this);
 
